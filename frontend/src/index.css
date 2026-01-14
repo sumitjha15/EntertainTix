@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f9fafb;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* Seat map styles */
+.seat {
+  @apply w-8 h-8 rounded-t-lg cursor-pointer transition-all duration-200 flex items-center justify-center text-xs font-medium;
+}
+
+.seat.available:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.seat.selected {
+  @apply ring-2 ring-offset-2 ring-primary-500;
+}
+
+.seat.locked, .seat.booked {
+  @apply cursor-not-allowed opacity-60;
+}
+
+/* Category card hover effect */
+.category-card {
+  @apply transition-all duration-300;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Event card styles */
+.event-card {
+  @apply bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300;
+}
+
+.event-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Carousel styles */
+.carousel-slide {
+  @apply transition-transform duration-500 ease-out;
+}
+
+/* Animation classes */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.4s ease-out;
+}
+
+/* Loading skeleton */
+.skeleton {
+  @apply bg-gray-200 animate-pulse rounded;
+}
